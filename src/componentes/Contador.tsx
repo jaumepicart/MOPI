@@ -44,6 +44,6 @@ export function Contador({ nombre, valor, min, max, onChange }: Props) {
 const estilos = StyleSheet.create({
   fila: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: espacio.pequeno },
   controles: { flexDirection: 'row', alignItems: 'center', gap: espacio.pequeno, marginLeft: 'auto' },
-  nombre: { flexGrow: 1, flexBasis: 120, fontSize: 20 },
+  nombre: { flexGrow: 1, flexBasis: 100, fontSize: 20 },
   valor: { minWidth: 44, textAlign: 'center' },
 });

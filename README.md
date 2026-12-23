@@ -26,6 +26,10 @@ npm run web
 - `tests/`: comprobaciones automáticas (`npm test`).
 - `assets/`: logos e iconos.
 
-## Pendiente antes de publicar
+## Panel de muestra
 
-- Rellenar y revisar la política de privacidad (`src/app/privacidad.tsx`).
+Añade `/panel` al final de la dirección. Solo tiene datos inventados.
+
+## Lo que falta
+
+Está en [PENDIENTE.md](PENDIENTE.md).

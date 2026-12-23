@@ -24,7 +24,7 @@ export function BarraPrecio({ precio, onContinuar }: Props) {
               {enEuros(precio.total)}
             </Texto>
             <Texto style={estilos.pequeno}>
-              {enEuros(precio.base)} + {tarifas.iva} % de IVA
+              {enEuros(precio.base)} + {`${tarifas.iva}\u00a0%\u00a0de\u00a0IVA`}
             </Texto>
           </View>
           <Boton texto="Continuar" onPress={onContinuar} />

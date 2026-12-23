@@ -73,11 +73,12 @@ const estilos = StyleSheet.create({
   cabecera: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   mes: { fontFamily: fuentes.fuerte },
   rejilla: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -8 },
-  celda: { width: `${100 / 7}%`, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  celda: { width: `${100 / 7}%`, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  // Alto fijo de 44: el tamaño mínimo para acertar bien con el dedo.
   dia: {
     width: '100%',
     maxWidth: 48,
-    aspectRatio: 1,
+    height: 44,
     borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',

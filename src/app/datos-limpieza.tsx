@@ -59,7 +59,7 @@ export default function DatosLimpieza() {
       <Texto tipo="titulo">Tus datos</Texto>
 
       <View onLayout={anotar('cuando')}>
-        <Tarjeta>
+        <Tarjeta style={estilos.calendario}>
           <Texto tipo="subtitulo">¿Qué día empezamos?</Texto>
           <MensajeError>{errores.fecha}</MensajeError>
           <Calendario elegida={datos.fecha} onChange={(fecha) => cambiarDatos({ fecha })} />
@@ -154,5 +154,7 @@ export default function DatosLimpieza() {
 }
 
 const estilos = StyleSheet.create({
+  // Menos margen para que los días del calendario sean más grandes.
+  calendario: { paddingHorizontal: espacio.medio - 4 },
   final: { gap: espacio.medio },
 });
