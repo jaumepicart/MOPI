@@ -21,6 +21,11 @@ npm run web
   - `tarifas.ts`: **los precios y el IVA**.
   - `limpieza.ts`: límites, valores iniciales y ejemplos del formulario.
   - `tema.ts`: colores y letra.
-- `src/logica/`: cálculos, como el precio.
+- `src/logica/`: cálculos, como el precio, y comprobaciones de fecha y teléfono.
+- `src/datos/`: el envío de datos (todavía no guarda nada; llega con Supabase).
 - `tests/`: comprobaciones automáticas (`npm test`).
 - `assets/`: logos e iconos.
+
+## Pendiente antes de publicar
+
+- Rellenar y revisar la política de privacidad (`src/app/privacidad.tsx`).

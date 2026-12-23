@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { colores, fuentes } from '../config/tema';
 
 type Props = {
-  signo: '−' | '+';
+  signo: '−' | '+' | '‹' | '›';
   etiqueta: string;
   desactivado: boolean;
   onPress: () => void;

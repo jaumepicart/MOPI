@@ -30,7 +30,7 @@ export function BarraPrecio({ precio, onContinuar }: Props) {
           <Boton texto="Continuar" onPress={onContinuar} />
         </View>
         <Texto style={estilos.pequeno}>
-          Precio estimado. Te lo confirmamos antes de empezar.
+          Precio estimado, te lo confirmamos antes
         </Texto>
       </View>
     </View>
