@@ -8,11 +8,13 @@ type Props = {
   frase: string;
   color: string;
   compacto: boolean;
+  /** Coloca el contenido desde arriba, para que dos botones juntos queden alineados. */
+  alineadoArriba?: boolean;
   onPress: () => void;
 };
 
 // Botón enorme de la pantalla de inicio: icono, título y una frase.
-export function BotonGrande({ icono, titulo, frase, color, compacto, onPress }: Props) {
+export function BotonGrande({ icono, titulo, frase, color, compacto, alineadoArriba, onPress }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -21,6 +23,7 @@ export function BotonGrande({ icono, titulo, frase, color, compacto, onPress }: 
       style={({ pressed }) => [
         estilos.boton,
         { backgroundColor: color },
+        alineadoArriba && estilos.alineadoArriba,
         pressed && estilos.pulsado,
       ]}
     >
@@ -43,6 +46,7 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
     gap: espacio.pequeno,
   },
+  alineadoArriba: { justifyContent: 'flex-start', paddingTop: 64 },
   pulsado: { opacity: 0.8, transform: [{ scale: 0.98 }] },
   // Blanco, grande y grueso: se lee bien sobre azul y sobre rojo.
   titulo: {

@@ -26,6 +26,7 @@ export default function Inicio() {
             frase={'Para mi casa, mi negocio\u00a0o\u00a0un\u00a0evento'}
             color={colores.marino}
             compacto={compacto}
+            alineadoArriba={ordenador}
             onPress={() => router.push('/necesito-limpieza')}
           />
           <BotonGrande
@@ -34,6 +35,7 @@ export default function Inicio() {
             frase="Apúntate gratis y te avisamos"
             color={colores.rojo}
             compacto={compacto}
+            alineadoArriba={ordenador}
             onPress={() => router.push('/quiero-limpiar')}
           />
         </View>

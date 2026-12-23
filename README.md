@@ -17,5 +17,10 @@ npm run web
 
 - `src/app/`: las pantallas. Cada archivo es una pantalla.
 - `src/componentes/`: piezas que se reutilizan (botón, tarjeta, logo...).
-- `src/config/`: ajustes fáciles de cambiar (colores y letra).
+- `src/config/`: ajustes fáciles de cambiar.
+  - `tarifas.ts`: **los precios y el IVA**.
+  - `limpieza.ts`: límites, valores iniciales y ejemplos del formulario.
+  - `tema.ts`: colores y letra.
+- `src/logica/`: cálculos, como el precio.
+- `tests/`: comprobaciones automáticas (`npm test`).
 - `assets/`: logos e iconos.
