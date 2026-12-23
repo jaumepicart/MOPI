@@ -30,6 +30,11 @@ npm run web
 
 Añade `/panel` al final de la dirección. Solo tiene datos inventados.
 
+## Publicar la web
+
+Cada vez que se sube algo a `main`, GitHub Actions publica la web en GitHub Pages,
+sin el panel y pidiendo a los buscadores que no la muestren.
+
 ## Lo que falta
 
 Está en [PENDIENTE.md](PENDIENTE.md).

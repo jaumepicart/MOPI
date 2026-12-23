@@ -22,7 +22,12 @@
       "lang": "es"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "sitemap": false
+        }
+      ],
       "expo-status-bar",
       "expo-font",
       [

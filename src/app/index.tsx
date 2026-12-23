@@ -1,9 +1,11 @@
 import { router, Stack } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { BotonGrande } from '../componentes/BotonGrande';
+import { EtiquetaPrueba } from '../componentes/EtiquetaPrueba';
 import { Logo } from '../componentes/Logo';
 import { Pantalla } from '../componentes/Pantalla';
 import { Texto } from '../componentes/Texto';
+import { modoPrueba } from '../config/prueba';
 import { colores, espacio } from '../config/tema';
 
 export default function Inicio() {
@@ -16,6 +18,7 @@ export default function Inicio() {
       <Stack.Screen options={{ title: 'Mopi' }} />
       <View style={[estilos.bloque, ordenador && estilos.centrado]}>
         <Logo ancho={compacto ? 130 : 180} />
+        {modoPrueba && <EtiquetaPrueba />}
         <Texto tipo="titulo" style={[estilos.titulo, compacto && estilos.tituloCompacto]}>
           ¿Qué quieres hacer?
         </Texto>
