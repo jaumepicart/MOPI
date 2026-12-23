@@ -1,0 +1,28 @@
+import { Nunito_600SemiBold, Nunito_800ExtraBold, useFonts } from '@expo-google-fonts/nunito';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { colores } from '../config/tema';
+
+// La pantalla de carga se queda visible hasta que la letra esté lista.
+SplashScreen.preventAutoHideAsync();
+
+// Este archivo envuelve todas las pantallas de la app.
+export default function Disposicion() {
+  const [cargada, error] = useFonts({ Nunito_600SemiBold, Nunito_800ExtraBold });
+  const listo = cargada || error !== null;
+
+  useEffect(() => {
+    if (listo) SplashScreen.hideAsync();
+  }, [listo]);
+
+  if (!listo) return null;
+
+  return (
+    <>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.amarillo } }} />
+    </>
+  );
+}

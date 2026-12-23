@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Mopi",
+    "slug": "mopi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFD02E",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "backgroundColor": "#FFD02E",
+          "imageWidth": 240
+        }
+      ]
+    ],
+    "scheme": "mopi",
+    "backgroundColor": "#FFD02E",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
