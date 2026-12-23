@@ -4,10 +4,17 @@ import { Registro, registroVacio } from '../logica/registro';
 // Guarda lo escrito en "Quiero limpiar" para que no se pierda al moverse por la app.
 function useEstadoRegistro() {
   const [registro, setRegistro] = useState<Registro>(registroVacio);
+  // Las dos casillas empiezan sin marcar.
+  const [mayor, setMayor] = useState(false);
+  const [acepta, setAcepta] = useState(false);
   const cambiar = (cambios: Partial<Registro>) =>
     setRegistro((antes) => ({ ...antes, ...cambios }));
-  const reiniciar = () => setRegistro(registroVacio);
-  return { registro, cambiar, reiniciar };
+  const reiniciar = () => {
+    setRegistro(registroVacio);
+    setMayor(false);
+    setAcepta(false);
+  };
+  return { registro, cambiar, mayor, setMayor, acepta, setAcepta, reiniciar };
 }
 
 const Contexto = createContext<ReturnType<typeof useEstadoRegistro> | null>(null);

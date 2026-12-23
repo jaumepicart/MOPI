@@ -1,11 +1,9 @@
 import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { AvisoPrueba } from '../componentes/AvisoPrueba';
 import { Boton } from '../componentes/Boton';
 import { BotonVolver } from '../componentes/BotonVolver';
 import { CampoTexto } from '../componentes/CampoTexto';
-import { Casilla } from '../componentes/Casilla';
 import { MensajeError } from '../componentes/MensajeError';
 import { Opciones } from '../componentes/Opciones';
 import { OpcionesVarias } from '../componentes/OpcionesVarias';
@@ -13,46 +11,33 @@ import { Pantalla } from '../componentes/Pantalla';
 import { Tarjeta } from '../componentes/Tarjeta';
 import { Texto } from '../componentes/Texto';
 import { useCampos } from '../componentes/useCampos';
-import {
-  diasSemana,
-  experiencias,
-  formasDeTrabajar,
-  franjas,
-  trabajos,
-  zonas,
-} from '../config/registro';
+import { distritos, formasDeTrabajar, zonas } from '../config/registro';
 import { colores, espacio } from '../config/tema';
-import { enviarRegistro } from '../datos/enviarRegistro';
 import { useRegistro } from '../estado/registro';
-import { CampoRegistro, prepararRegistro, revisarRegistro } from '../logica/registro';
+import { CampoRegistro, erroresDelPaso } from '../logica/registro';
 
 // En qué tarjeta está cada campo, para poder llevar a la persona hasta él.
-const tarjetaDe: Record<CampoRegistro, string> = {
+const tarjetaDe: Partial<Record<CampoRegistro, string>> = {
   forma: 'forma',
   empresa: 'datosEmpresa',
   plantilla: 'datosEmpresa',
   nombre: 'contacto',
   telefono: 'contacto',
   zonas: 'zonas',
-  dias: 'horario',
-  franjas: 'horario',
-  experiencia: 'experiencia',
-  trabajos: 'trabajos',
-  precioHora: 'precio',
+  otraZona: 'zonas',
 };
 
-type CampoEscrito = 'empresa' | 'plantilla' | 'nombre' | 'telefono' | 'precioHora';
+type CampoEscrito = 'empresa' | 'plantilla' | 'nombre' | 'telefono' | 'otraZona';
 
 export default function QuieroLimpiar() {
-  const { registro, cambiar, reiniciar } = useRegistro();
+  const { registro, cambiar } = useRegistro();
   const { desplazamiento, anotar, registrar, irA } = useCampos();
   const [revisado, setRevisado] = useState(false);
-  const [mayor, setMayor] = useState(false);
-  const [acepta, setAcepta] = useState(false);
-  const [enviando, setEnviando] = useState(false);
-  const [fallo, setFallo] = useState('');
 
-  const errores = revisado ? revisarRegistro(registro) : {};
+  const errores = revisado ? erroresDelPaso(registro, 1) : {};
+  const fallo =
+    Object.keys(errores).length > 0 ? 'Faltan datos. Revisa lo que está marcado en rojo.' : '';
+  const distritosMarcados = distritos.every((d) => registro.zonas.includes(d));
 
   const campo = (nombre: CampoEscrito) => ({
     value: registro[nombre],
@@ -62,37 +47,30 @@ export default function QuieroLimpiar() {
     refCampo: registrar(nombre),
   });
 
-  const apuntarme = async () => {
-    if (enviando) return;
+  const continuar = () => {
     setRevisado(true);
-    const primero = Object.keys(revisarRegistro(registro))[0] as CampoRegistro | undefined;
+    const primero = Object.keys(erroresDelPaso(registro, 1))[0] as CampoRegistro | undefined;
     if (primero) {
-      setFallo('Faltan datos. Revisa lo que está marcado en rojo.');
-      irA(tarjetaDe[primero], primero);
+      irA(tarjetaDe[primero]!, primero);
       return;
     }
-    if (!mayor || !acepta) {
-      setFallo('Para apuntarte, marca las dos casillas.');
-      return;
-    }
-    setEnviando(true);
-    try {
-      await enviarRegistro(prepararRegistro(registro));
-    } catch {
-      setFallo('No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo.');
-      setEnviando(false);
-      return;
-    }
-    router.dismissTo('/');
-    router.push('/apuntado');
-    reiniciar();
+    router.push('/quiero-limpiar-horario');
+  };
+
+  // Marca los 10 distritos; si ya están todos, los quita.
+  const todaBarcelona = () => {
+    const otras = registro.zonas.filter((z) => !distritos.includes(z));
+    cambiar({ zonas: distritosMarcados ? otras : [...distritos, ...otras] });
   };
 
   return (
     <Pantalla refDesplazamiento={desplazamiento}>
       <Stack.Screen options={{ title: 'Quiero limpiar' }} />
       <BotonVolver />
-      <Texto tipo="titulo">Quiero limpiar</Texto>
+      <View>
+        <Texto tipo="titulo">Quiero limpiar</Texto>
+        <Texto>Paso 1 de 2</Texto>
+      </View>
 
       <View onLayout={anotar('forma')}>
         <Tarjeta>
@@ -101,10 +79,7 @@ export default function QuieroLimpiar() {
           <Opciones
             opciones={formasDeTrabajar}
             elegida={registro.forma}
-            onChange={(forma) => {
-              cambiar({ forma });
-              setFallo('');
-            }}
+            onChange={(forma) => cambiar({ forma })}
           />
           {registro.forma === 'ninguna' && (
             <View style={estilos.nota}>
@@ -118,7 +93,7 @@ export default function QuieroLimpiar() {
       </View>
 
       {/* El resto aparece cuando ya sabemos cómo trabaja. */}
-      {registro.forma === '' && <Boton texto="Apuntarme" onPress={apuntarme} />}
+      {registro.forma === '' && <Boton texto="Continuar" onPress={continuar} />}
       {registro.forma !== '' && (
         <>
           {registro.forma === 'empresa' && (
@@ -151,106 +126,29 @@ export default function QuieroLimpiar() {
           </View>
 
           <View onLayout={anotar('zonas')}>
-            <Tarjeta>
+            <Tarjeta style={estilos.tarjetaZonas}>
               <Texto tipo="subtitulo">¿En qué zonas?</Texto>
               <Texto>Puedes elegir varias.</Texto>
               <MensajeError>{errores.zonas}</MensajeError>
+              <Boton
+                texto={distritosMarcados ? '✓ Toda Barcelona' : 'Toda Barcelona'}
+                variante={distritosMarcados ? 'principal' : 'secundario'}
+                onPress={todaBarcelona}
+              />
               <OpcionesVarias
                 opciones={zonas}
                 elegidas={registro.zonas}
                 onChange={(v) => cambiar({ zonas: v })}
+                dosColumnas
               />
+              {registro.zonas.includes('Otra zona') && (
+                <CampoTexto etiqueta="¿Qué otra zona?" maxLength={100} {...campo('otraZona')} />
+              )}
             </Tarjeta>
           </View>
 
-          <View onLayout={anotar('horario')}>
-            <Tarjeta>
-              <Texto tipo="subtitulo">¿Qué días puedes?</Texto>
-              <View onLayout={anotar('dias')} style={estilos.grupo}>
-                <MensajeError>{errores.dias}</MensajeError>
-                <OpcionesVarias
-                  opciones={diasSemana}
-                  elegidas={registro.dias}
-                  onChange={(dias) => cambiar({ dias })}
-                />
-              </View>
-              <Texto tipo="subtitulo">¿A qué horas?</Texto>
-              <View onLayout={anotar('franjas')} style={estilos.grupo}>
-                <MensajeError>{errores.franjas}</MensajeError>
-                <OpcionesVarias
-                  opciones={franjas}
-                  elegidas={registro.franjas}
-                  onChange={(v) => cambiar({ franjas: v })}
-                />
-              </View>
-            </Tarjeta>
-          </View>
-
-          <View onLayout={anotar('experiencia')}>
-            <Tarjeta>
-              <Texto tipo="subtitulo">¿Qué experiencia tienes?</Texto>
-              <MensajeError>{errores.experiencia}</MensajeError>
-              <Opciones
-                opciones={experiencias}
-                elegida={registro.experiencia}
-                onChange={(experiencia) => cambiar({ experiencia })}
-              />
-            </Tarjeta>
-          </View>
-
-          <View onLayout={anotar('trabajos')}>
-            <Tarjeta>
-              <Texto tipo="subtitulo">¿Qué quieres hacer?</Texto>
-              <Texto>Puedes elegir varias.</Texto>
-              <MensajeError>{errores.trabajos}</MensajeError>
-              <OpcionesVarias
-                opciones={trabajos}
-                elegidas={registro.trabajos}
-                onChange={(v) => cambiar({ trabajos: v })}
-              />
-            </Tarjeta>
-          </View>
-
-          {registro.forma !== 'ninguna' && (
-            <View onLayout={anotar('precio')}>
-              <Tarjeta>
-                <CampoTexto
-                  etiqueta="Tu precio por hora, en euros (opcional)"
-                  placeholder="18,50"
-                  keyboardType="decimal-pad"
-                  maxLength={8}
-                  {...campo('precioHora')}
-                />
-              </Tarjeta>
-            </View>
-          )}
-
-          <Tarjeta>
-            <Casilla
-              marcada={mayor}
-              texto="Soy mayor de 18 años"
-              onChange={(v) => {
-                setMayor(v);
-                setFallo('');
-              }}
-            />
-            <Casilla
-              marcada={acepta}
-              texto="Acepto la política de privacidad"
-              onChange={(v) => {
-                setAcepta(v);
-                setFallo('');
-              }}
-            />
-            <Boton
-              texto="Leer la política de privacidad"
-              variante="secundario"
-              onPress={() => router.push('/privacidad')}
-            />
-            <MensajeError>{fallo}</MensajeError>
-            <AvisoPrueba />
-            <Boton texto={enviando ? 'Enviando…' : 'Apuntarme'} onPress={apuntarme} />
-          </Tarjeta>
+          <Boton texto="Continuar" onPress={continuar} />
+          <MensajeError>{fallo}</MensajeError>
         </>
       )}
     </Pantalla>
@@ -258,7 +156,7 @@ export default function QuieroLimpiar() {
 }
 
 const estilos = StyleSheet.create({
-  grupo: { gap: espacio.pequeno },
+  tarjetaZonas: { paddingHorizontal: espacio.medio - 4 },
   nota: {
     borderWidth: 3,
     borderColor: colores.marino,

@@ -12,7 +12,7 @@ export default function Apuntado() {
     <Pantalla>
       <Stack.Screen options={{ title: 'Apuntado' }} />
       <Logo ancho={180} />
-      <AvisoPrueba />
+      <AvisoPrueba tipo="registro" />
       <Tarjeta>
         <Texto tipo="titulo" style={estilos.centro}>
           Apuntado.

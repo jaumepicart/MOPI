@@ -8,7 +8,8 @@ export const formasDeTrabajar = [
 
 const lista = (...textos: string[]) => textos.map((texto) => ({ valor: texto, texto }));
 
-export const zonas = lista(
+/** Los 10 distritos de la ciudad. El botón "Toda Barcelona" los marca todos. */
+export const distritos = [
   'Ciutat Vella',
   'Eixample',
   'Sants-Montjuïc',
@@ -19,9 +20,9 @@ export const zonas = lista(
   'Nou Barris',
   'Sant Andreu',
   'Sant Martí',
-  'Área metropolitana',
-  'Otra zona',
-);
+];
+
+export const zonas = lista(...distritos, 'Área metropolitana', 'Otra zona');
 
 export const diasSemana = lista(
   'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo',

@@ -3,11 +3,13 @@ import { modoPrueba } from '../config/prueba';
 import { colores, espacio, fuentes, redondeo } from '../config/tema';
 import { Texto } from './Texto';
 
-export function AvisoPrueba() {
+export function AvisoPrueba({ tipo = 'solicitud' }: { tipo?: 'solicitud' | 'registro' }) {
   if (!modoPrueba) return null;
   return (
     <View style={estilos.caja} accessibilityRole="alert">
-      <Texto style={estilos.texto}>Modo prueba: esta solicitud no se envía</Texto>
+      <Texto style={estilos.texto}>
+        Modo prueba: {tipo === 'registro' ? 'este registro' : 'esta solicitud'} no se envía
+      </Texto>
     </View>
   );
 }

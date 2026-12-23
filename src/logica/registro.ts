@@ -7,6 +7,7 @@ export type Registro = {
   nombre: string;
   telefono: string;
   zonas: string[];
+  otraZona: string;
   dias: string[];
   franjas: string[];
   experiencia: string;
@@ -23,6 +24,7 @@ export const registroVacio: Registro = {
   nombre: '',
   telefono: '',
   zonas: [],
+  otraZona: '',
   dias: [],
   franjas: [],
   experiencia: '',
@@ -54,6 +56,9 @@ export function revisarRegistro(r: Registro) {
       'Revisa el teléfono. Ejemplo: 612 345 678. Si es extranjero, pon el prefijo, como +33.';
   }
   if (!r.zonas.length) errores.zonas = 'Elige al menos una zona.';
+  if (r.zonas.includes('Otra zona') && !r.otraZona.trim()) {
+    errores.otraZona = 'Escribe qué otra zona.';
+  }
   if (!r.dias.length) errores.dias = 'Elige al menos un día.';
   if (!r.franjas.length) errores.franjas = 'Elige mañana, tarde o noche.';
   if (!r.experiencia) errores.experiencia = 'Elige tu experiencia.';
@@ -73,6 +78,20 @@ export function prepararRegistro(r: Registro) {
     telefono: limpiarTelefono(r.telefono)!,
     empresa: esEmpresa ? r.empresa.trim() : null,
     plantilla: esEmpresa ? Number(r.plantilla) : null,
+    otraZona: r.zonas.includes('Otra zona') ? r.otraZona.trim() : null,
     precioHora: r.forma === 'ninguna' ? null : leerPrecio(r.precioHora),
   };
+}
+
+/** Los campos de la pantalla 1. El resto son de la pantalla 2. */
+export const camposPaso1: CampoRegistro[] = [
+  'forma', 'empresa', 'plantilla', 'nombre', 'telefono', 'zonas', 'otraZona',
+];
+
+export function erroresDelPaso(r: Registro, paso: 1 | 2) {
+  return Object.fromEntries(
+    Object.entries(revisarRegistro(r)).filter(
+      ([campo]) => camposPaso1.includes(campo as CampoRegistro) === (paso === 1),
+    ),
+  ) as Partial<Record<CampoRegistro, string>>;
 }

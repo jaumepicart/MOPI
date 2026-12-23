@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { leerPrecio, prepararRegistro, Registro, revisarRegistro } from '../src/logica/registro';
+import { erroresDelPaso, leerPrecio, prepararRegistro, Registro, revisarRegistro } from '../src/logica/registro';
 
 const completo: Registro = {
   forma: 'ninguna', empresa: '', plantilla: '', nombre: 'Ana', telefono: '612 345 678',
-  zonas: ['Gràcia'], dias: ['Lunes'], franjas: ['Noche'], experiencia: 'Sin experiencia',
+  zonas: ['Gràcia'], otraZona: '', dias: ['Lunes'], franjas: ['Noche'], experiencia: 'Sin experiencia',
   trabajos: ['Casas'], precioHora: '',
 };
 
@@ -28,4 +28,17 @@ test('No se envía lo que no toca', () => {
   assert.equal(r.plantilla, null);
   assert.equal(r.precioHora, null);
   assert.equal(r.telefono, '+34612345678');
+});
+
+test('Otra zona pide decir cuál', () => {
+  const r = { ...completo, zonas: ['Otra zona'] };
+  assert.ok(revisarRegistro(r).otraZona);
+  assert.deepEqual(revisarRegistro({ ...r, otraZona: 'Badalona' }), {});
+  assert.equal(prepararRegistro({ ...completo, otraZona: 'Badalona' }).otraZona, null);
+});
+
+test('Cada pantalla revisa solo lo suyo', () => {
+  const r = { ...completo, nombre: '', dias: [] };
+  assert.deepEqual(Object.keys(erroresDelPaso(r, 1)), ['nombre']);
+  assert.deepEqual(Object.keys(erroresDelPaso(r, 2)), ['dias']);
 });
