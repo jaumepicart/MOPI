@@ -1,6 +1,7 @@
 import { Redirect, router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { AvisoPrueba } from '../componentes/AvisoPrueba';
 import { Boton } from '../componentes/Boton';
 import { BotonVolver } from '../componentes/BotonVolver';
 import { Casilla } from '../componentes/Casilla';
@@ -73,6 +74,7 @@ export default function ResumenLimpieza() {
       <Stack.Screen options={{ title: 'Resumen' }} />
       <BotonVolver />
       <Texto tipo="titulo">Revisa tu solicitud</Texto>
+      <AvisoPrueba />
 
       <Tarjeta>
         <Texto tipo="subtitulo">Qué</Texto>
@@ -119,6 +121,10 @@ export default function ResumenLimpieza() {
         </Texto>
       </Tarjeta>
 
+      <View style={estilos.corregir}>
+        <Boton texto="Corregir" variante="secundario" onPress={() => router.dismissTo('/datos-limpieza')} />
+      </View>
+
       <Tarjeta>
         <Casilla
           marcada={acepta}
@@ -136,13 +142,17 @@ export default function ResumenLimpieza() {
           />
         </View>
         <MensajeError>{fallo}</MensajeError>
+        <AvisoPrueba />
         <Boton texto={enviando ? 'Enviando…' : 'Enviar solicitud'} onPress={enviar} />
+        <Texto style={estilos.centro}>Sin compromiso. No pagas nada ahora.</Texto>
       </Tarjeta>
     </Pantalla>
   );
 }
 
 const estilos = StyleSheet.create({
+  corregir: { width: '100%' },
+  centro: { textAlign: 'center' },
   fuerte: { fontFamily: fuentes.fuerte },
   total: { fontFamily: fuentes.fuerte, fontSize: 44, lineHeight: 52 },
 });

@@ -1,12 +1,6 @@
 import { Redirect, router, Stack } from 'expo-router';
-import { useRef, useState } from 'react';
-import {
-  LayoutChangeEvent,
-  ScrollViewInstance,
-  StyleSheet,
-  TextInputInstance,
-  View,
-} from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { Boton } from '../componentes/Boton';
 import { BotonVolver } from '../componentes/BotonVolver';
 import { Calendario } from '../componentes/Calendario';
@@ -17,6 +11,7 @@ import { Pantalla } from '../componentes/Pantalla';
 import { SelectorHora } from '../componentes/SelectorHora';
 import { Tarjeta } from '../componentes/Tarjeta';
 import { Texto } from '../componentes/Texto';
+import { useCampos } from '../componentes/useCampos';
 import { productos, repartos } from '../config/opciones';
 import { espacio } from '../config/tema';
 import { useSolicitud } from '../estado/solicitud';
@@ -25,19 +20,13 @@ import { Campo, revisarDatos } from '../logica/validar';
 export default function DatosLimpieza() {
   const { formulario, datos, cambiarDatos } = useSolicitud();
   const [revisado, setRevisado] = useState(false);
-  const desplazamiento = useRef<ScrollViewInstance>(null);
-  // Aquí se apunta dónde está cada casilla, para poder llevar a la persona hasta ella.
-  const [entradas] = useState(() => new Map<Campo, TextInputInstance | null>());
-  const [alturas] = useState(() => new Map<string, number>());
+  const { desplazamiento, anotar, registrar, irA } = useCampos();
   // Solo se comprueba al entrar: sin el paso 1 relleno, volvemos a él.
   const [faltaPaso1] = useState(() => !formulario.descripcion.trim());
   if (faltaPaso1) return <Redirect href="/necesito-limpieza" />;
 
   const errores = revisado ? revisarDatos(datos, formulario.dias) : {};
 
-  const anotar = (clave: string) => (e: LayoutChangeEvent) => {
-    alturas.set(clave, e.nativeEvent.layout.y);
-  };
   // En qué tarjeta está cada campo, para poder llevar a la persona hasta él.
   const tarjetaDe: Record<Campo, string> = {
     fecha: 'cuando', hora: 'horaBloque', reparto: 'reparto', calle: 'donde', cp: 'donde',
@@ -52,9 +41,7 @@ export default function DatosLimpieza() {
       router.push('/resumen-limpieza');
       return;
     }
-    const y = (alturas.get(tarjetaDe[primero]) ?? 0) + (alturas.get(primero) ?? 0);
-    desplazamiento.current?.scrollTo({ y, animated: true });
-    entradas.get(primero)?.focus();
+    irA(tarjetaDe[primero], primero);
   };
 
   const campo = (nombre: 'calle' | 'cp' | 'poblacion' | 'nombre' | 'telefono') => ({
@@ -62,9 +49,7 @@ export default function DatosLimpieza() {
     onChangeText: (texto: string) => cambiarDatos({ [nombre]: texto }),
     error: errores[nombre],
     alColocar: anotar(nombre),
-    refCampo: (e: TextInputInstance | null) => {
-      entradas.set(nombre, e);
-    },
+    refCampo: registrar(nombre),
   });
 
   return (
@@ -144,7 +129,7 @@ export default function DatosLimpieza() {
 
       <View onLayout={anotar('contacto')}>
         <Tarjeta>
-          <Texto tipo="subtitulo">¿Cómo te llamamos?</Texto>
+          <Texto tipo="subtitulo">Tus datos de contacto</Texto>
           <CampoTexto etiqueta="Nombre" autoComplete="name" {...campo('nombre')} />
           <CampoTexto
             etiqueta="Teléfono"

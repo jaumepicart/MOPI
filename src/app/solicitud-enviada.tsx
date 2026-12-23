@@ -1,5 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { StyleSheet } from 'react-native';
+import { AvisoPrueba } from '../componentes/AvisoPrueba';
 import { Boton } from '../componentes/Boton';
 import { Logo } from '../componentes/Logo';
 import { Pantalla } from '../componentes/Pantalla';
@@ -11,6 +12,7 @@ export default function SolicitudEnviada() {
     <Pantalla>
       <Stack.Screen options={{ title: 'Solicitud recibida' }} />
       <Logo ancho={180} />
+      <AvisoPrueba />
       <Tarjeta>
         <Texto tipo="titulo" style={estilos.centro}>
           Solicitud recibida.

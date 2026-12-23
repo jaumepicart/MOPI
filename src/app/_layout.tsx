@@ -4,6 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { colores } from '../config/tema';
+import { ProveedorRegistro } from '../estado/registro';
 import { ProveedorSolicitud } from '../estado/solicitud';
 
 // La pantalla de carga se queda visible hasta que la letra esté lista.
@@ -24,9 +25,11 @@ export default function Disposicion() {
     <>
       <StatusBar style="dark" />
       <ProveedorSolicitud>
-        <Stack
-          screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.amarillo } }}
-        />
+        <ProveedorRegistro>
+          <Stack
+            screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.amarillo } }}
+          />
+        </ProveedorRegistro>
       </ProveedorSolicitud>
     </>
   );

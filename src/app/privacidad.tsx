@@ -14,7 +14,7 @@ const apartados = [
   {
     titulo: 'Qué datos guardamos',
     texto:
-      'Tu nombre, teléfono, dirección y lo que nos cuentas sobre la limpieza. Si te apuntas para limpiar, también tu zona y los días que puedes.',
+      'Tu nombre, teléfono, dirección y lo que nos cuentas sobre la limpieza. Si te apuntas para limpiar, también cómo trabajas, tus zonas, horarios, experiencia y tipo de trabajos y, si lo indicas, tu empresa y tu precio por hora. No pedimos DNI, cuenta bancaria ni nacionalidad.',
   },
   {
     titulo: 'Para qué los usamos',
